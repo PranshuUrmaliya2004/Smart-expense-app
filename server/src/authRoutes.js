@@ -9,10 +9,7 @@ import {
   validatePassword,
 } from "./auth.js";
 import { requireAuth } from "./middleware/authenticate.js";
-import { Expense } from "./models/Expense.js";
 import { Group } from "./models/Group.js";
-import { Member } from "./models/Member.js";
-import { Settlement } from "./models/Settlement.js";
 import { User } from "./models/User.js";
 
 const router = Router();
@@ -76,33 +73,6 @@ router.post("/login", async (request, response) => {
 });
 
 router.post("/logout", (_request, response) => {
-  clearSessionCookie(response);
-  response.status(204).end();
-});
-
-router.delete("/account", requireAuth, async (request, response) => {
-  if (request.body.confirmation !== "DELETE") {
-    throw authError(400, "Type DELETE to confirm account removal.");
-  }
-
-  const user = await User.findById(request.user._id).select("+passwordHash");
-  if (!user || !(await bcrypt.compare(String(request.body.password || ""), user.passwordHash))) {
-    throw authError(401, "Password is incorrect.");
-  }
-
-  await claimLegacyGroups(user);
-  const groups = await Group.find({ owner: user._id }).select("_id");
-  const groupIds = groups.map((group) => group._id);
-
-  if (groupIds.length) {
-    const records = { group: { $in: groupIds } };
-    await Settlement.deleteMany(records);
-    await Expense.deleteMany(records);
-    await Member.deleteMany(records);
-  }
-  await Group.deleteMany({ owner: user._id });
-  await user.deleteOne();
-
   clearSessionCookie(response);
   response.status(204).end();
 });

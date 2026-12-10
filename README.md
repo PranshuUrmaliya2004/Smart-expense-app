@@ -11,7 +11,6 @@ A small expense-sharing app for groups. Add people, record a shared purchase, ch
 - See each member's balance and suggested payments.
 - Record a payment as pending or completed.
 - Edit or remove expenses and settlements.
-- Permanently delete an account and its groups after confirming the password.
 - View totals and recorded payments across groups.
 - Compare each member's paid amount, share, and current balance.
 - Sign up, sign in, and manage account details with private group data.
@@ -99,7 +98,6 @@ Even splits work in cents, so any leftover cent is assigned to participants in o
 - `POST /api/auth/register` — create an account
 - `POST /api/auth/login`, `POST /api/auth/logout` — start or end a session
 - `GET /api/auth/me`, `PUT /api/auth/profile` — view or update the signed-in account
-- `DELETE /api/auth/account` — permanently remove the signed-in account and its data
 - `GET /api/groups` — list groups and their spending totals
 - `POST /api/groups` — create a group
 - `GET /api/groups/:id` — group members, expenses, balances, and settlements

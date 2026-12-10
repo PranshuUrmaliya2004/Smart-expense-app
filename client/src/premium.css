@@ -2798,44 +2798,6 @@ select {
   font-weight: 700;
   white-space: nowrap;
 }
-.danger-zone {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 18px;
-}
-.danger-zone p,
-.delete-account-form > p {
-  margin: 0;
-  color: #64748b;
-  font-size: 10px;
-  line-height: 1.6;
-}
-.danger-action {
-  flex: 0 0 auto;
-  border-color: #fecaca !important;
-  color: #b91c1c !important;
-}
-.danger-action:hover {
-  border-color: #fca5a5 !important;
-  background: #fef2f2 !important;
-}
-.delete-account-form {
-  max-width: 480px;
-  display: grid;
-  gap: 13px;
-}
-.delete-account-form > p strong {
-  color: #b91c1c;
-  letter-spacing: 0.04em;
-}
-.danger-submit {
-  background: #dc2626 !important;
-  color: #fff !important;
-}
-.danger-submit:hover:not(:disabled) {
-  background: #b91c1c !important;
-}
 .dark .auth-page {
   background: #0b1220;
 }
@@ -2873,19 +2835,6 @@ select {
   background: #073d32;
   color: #6ee7b7;
 }
-.dark .danger-zone p,
-.dark .delete-account-form > p {
-  color: #a0aec0;
-}
-.dark .danger-action {
-  border-color: #7f1d1d !important;
-  background: #2b161b !important;
-  color: #fca5a5 !important;
-}
-.dark .danger-action:hover {
-  background: #451a1a !important;
-}
-
 @media (max-width: 520px) {
   .auth-page {
     padding: 14px;
@@ -2893,9 +2842,5 @@ select {
   .auth-card {
     padding: 25px 20px;
     border-radius: 20px;
-  }
-  .danger-zone {
-    align-items: flex-start;
-    flex-direction: column;
   }
 }

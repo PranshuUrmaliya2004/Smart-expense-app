@@ -293,17 +293,6 @@ function App() {
     navigate("/");
   }
 
-  async function deleteAccount(data) {
-    await apiRequest("/auth/account", {
-      method: "DELETE",
-      body: JSON.stringify(data),
-    });
-    setUser(null);
-    setGroups([]);
-    setGroupDetails([]);
-    navigate("/");
-  }
-
   if (authLoading)
     return (
       <div className="auth-loading">
@@ -449,14 +438,7 @@ function App() {
                   path="/settings"
                   element={
                     <PageTransition>
-                      <SettingsPage
-                        darkMode={darkMode}
-                        setDarkMode={setDarkMode}
-                        user={user}
-                        onSaveProfile={saveProfile}
-                        onLogout={logOut}
-                        onDeleteAccount={deleteAccount}
-                      />
+                      <SettingsPage user={user} onSaveProfile={saveProfile} onLogout={logOut} />
                     </PageTransition>
                   }
                 />
