@@ -24,6 +24,24 @@ import SettingsPage from "./pages/SettingsPage.jsx";
 import LoginPage from "./pages/LoginPage.jsx";
 import { collectExpenses, getDashboardStats } from "./lib/analytics.js";
 
+const SESSION_CHECK_ATTEMPTS = 10;
+const SESSION_CHECK_DELAY_MS = 500;
+
+async function loadCurrentUser() {
+  for (let attempt = 0; attempt < SESSION_CHECK_ATTEMPTS; attempt += 1) {
+    try {
+      return await apiRequest("/auth/me");
+    } catch (requestError) {
+      const canRetry = requestError.status === undefined || requestError.status >= 500;
+      if (!canRetry) throw requestError;
+      if (attempt === SESSION_CHECK_ATTEMPTS - 1) {
+        throw new Error("The server is still starting. Check the API and refresh in a moment.");
+      }
+      await new Promise((resolve) => window.setTimeout(resolve, SESSION_CHECK_DELAY_MS));
+    }
+  }
+}
+
 function App() {
   const navigate = useNavigate();
   const location = useLocation();
@@ -101,7 +119,7 @@ function App() {
 
   useEffect(() => {
     let active = true;
-    apiRequest("/auth/me")
+    loadCurrentUser()
       .then((result) => {
         if (active) setUser(result.user);
       })
